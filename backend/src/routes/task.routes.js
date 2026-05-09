@@ -1,0 +1,15 @@
+import express from 'express';
+import { getMyTasks, getTask, createTask, updateTask, deleteTask, addComment, deleteComment } from '../controllers/task.controller.js';
+import { validateTask, validateTaskUpdate } from '../validators/task.validator.js';
+import protect from '../middleware/auth.middleware.js';
+import { requireRole } from '../middleware/role.middleware.js';
+const router = express.Router();
+router.use(protect);
+router.get('/my', getMyTasks);
+router.get('/:id', getTask);
+router.post('/', requireRole('admin', 'manager'), validateTask, createTask);
+router.put('/:id', validateTaskUpdate, updateTask);
+router.delete('/:id', requireRole('admin', 'manager'), deleteTask);
+router.post('/:id/comments', addComment);
+router.delete('/:id/comments/:commentId', deleteComment);
+export default router;

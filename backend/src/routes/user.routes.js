@@ -1,0 +1,11 @@
+import express from 'express';
+import { getUsers, updateUserRole, deleteUser } from '../controllers/user.controller.js';
+import protect from '../middleware/auth.middleware.js';
+import { requireRole } from '../middleware/role.middleware.js';
+const router = express.Router();
+router.use(protect);
+router.use(requireRole('admin'));
+router.get('/', getUsers);
+router.put('/:id/role', updateUserRole);
+router.delete('/:id', deleteUser);
+export default router;

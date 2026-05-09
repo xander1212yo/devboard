@@ -1,0 +1,17 @@
+import express from 'express';
+import { getProjects, getProject, createProject, updateProject, deleteProject, addMember, removeMember } from '../controllers/project.controller.js';
+import { validateProject } from '../validators/project.validator.js';
+import protect from '../middleware/auth.middleware.js';
+import { requireRole } from '../middleware/role.middleware.js';
+import { getProjectTasks } from '../controllers/task.controller.js';
+const router = express.Router();
+router.use(protect);
+router.get('/', getProjects);
+router.post('/', requireRole('admin', 'manager'), validateProject, createProject);
+router.get('/:id', getProject);
+router.put('/:id', requireRole('admin', 'manager'), updateProject);
+router.delete('/:id', requireRole('admin', 'manager'), deleteProject);
+router.post('/:id/members', requireRole('admin', 'manager'), addMember);
+router.delete('/:id/members/:userId', requireRole('admin', 'manager'), removeMember);
+router.get('/:projectId/tasks', getProjectTasks);
+export default router;
